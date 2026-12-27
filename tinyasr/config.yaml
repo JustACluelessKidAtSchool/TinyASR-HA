@@ -1,0 +1,45 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: "TinyASR"
+version: "0.1.0"
+slug: "tinyasr"
+description: "Fast, lightweight offline speech-to-text with Telegram TinyASR (INT4) over the Wyoming protocol"
+url: "https://github.com/JustACluelessKidAtSchool/TinyASR-HA/tree/main/tinyasr"
+arch:
+  - aarch64
+  - amd64
+init: false
+discovery:
+  - wyoming
+homeassistant: "2024.1.0"
+map:
+  - app_config:rw
+backup_exclude:
+  - "models/*"
+ports:
+  "10300/tcp": null
+options:
+  model: "auto"
+  language: "en"
+  beam_size: 4
+  threads: 0
+  streaming: false
+  paragraph_formatting: false
+  local_files_only: false
+  zeroconf: true
+  debug_logging: false
+schema:
+  model: >-
+    list(auto|en-ru-uk|en-es-it-pt|fr-de|nl-sv-no-da-is-af|pl-cs-sk|bg-sr-hr-bs-sl-mk|ro-sq|hu-fi-et|lt-lv|el|be|tr-az|ar|fa|he|hi-mr-ur|gu-bn-pa-si-or-as|bn|ta-te-kn-ml|zh|yue|ja|ko|vi|th-lo|id-ms|my|en-km|uz|kk-ky|ku|ka-hy|tt-ba|mn|tg|tk|am|en-fa|custom)
+  custom_model: "str?"
+  language: >-
+    list(auto|af|am|ar|ar-DZ|ar-EG|ar-Gulf|ar-IQ|ar-LY|ar-Levantine|ar-MA|ar-MR|ar-SD|ar-TN|ar-YE|as|az|ba|be|bg|bn|bs|cs|da|de|el|en|es|et|fa|fi|fr|gu|he|hi|hi-Deva|hr|hu|hy|id|is|it|ja|ja-Hira|ja-Kana|ka|kk|km|kn|ko|ku|ku-Kurmanji|ku-Sorani|ky|lo|lt|lv|mk|ml|mn|mr|mr-Deva|ms|my|nb|nl|nn|no|no-Bokmål|no-Nynorsk|or|pa|pl|pt|ro|ru|si|sk|sl|sq|sr|sr-Latn|sv|ta|te|tg|th|tk|tr|tt|uk|ur|uz|uz-Cyrl|uz-Latn|uz-Latin-Russian|vi|yue|zh|zh-Hans|zh-Hant)
+  beam_size: "int(1,8)"
+  threads: "int(0,16)"
+  streaming: bool
+  paragraph_formatting: bool
+  context_phrases: "str?"
+  local_files_only: bool
+  zeroconf: bool
+  debug_logging: bool
+# Uncomment to use pre-built GHCR images instead of building locally on device:
+# image: "ghcr.io/justacluelesskidatschool/tinyasr-ha"

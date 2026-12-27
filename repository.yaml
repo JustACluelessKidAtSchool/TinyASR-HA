@@ -1,0 +1,4 @@
+# https://contributors.home-assistant.io/apps/guides/repository/#create-the-repository
+name: "TinyASR Home Assistant App"
+url: "https://github.com/JustACluelessKidAtSchool/TinyASR-HA"
+maintainer: "Maxwell Gnepp <JustACluelessKidAtSchool@users.noreply.github.com>"

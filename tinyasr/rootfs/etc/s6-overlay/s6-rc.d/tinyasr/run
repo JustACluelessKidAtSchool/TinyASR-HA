@@ -1,0 +1,13 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# ==============================================================================
+# Start TinyASR Wyoming service
+# ==============================================================================
+bashio::log.info "Starting TinyASR Wyoming server..."
+
+exec /usr/local/bin/tinyasr-wyoming \
+    --uri "tcp://0.0.0.0:10300" \
+    --options-file /data/options.json \
+    --data-dir /data \
+    --config-dir /config

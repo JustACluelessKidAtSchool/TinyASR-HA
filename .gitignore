@@ -1,0 +1,18 @@
+# Rust build artifacts
+tinyasr/target/
+
+# Model files (downloaded at runtime or mounted via /config/models/)
+*.tzf
+*.tzf.gz
+*.onnx
+*.onnx.gz
+*.bin
+*.bin.gz
+*.tpar
+*.tpar.gz
+
+# OS / editor clutter
+.DS_Store
+*.swp
+*.swo
+*~

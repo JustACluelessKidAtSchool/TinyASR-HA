@@ -1,0 +1,30 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# ==============================================================================
+# Sends Wyoming discovery information to Home Assistant Supervisor.
+# ==============================================================================
+declare config
+
+bashio::log.info "Waiting for TinyASR Wyoming server to become ready..."
+
+attempts=0
+until /usr/local/bin/tinyasr-wyoming --uri "tcp://127.0.0.1:10300" --healthcheck > /dev/null 2>&1; do
+    attempts=$((attempts + 1))
+    if [[ "${attempts}" -ge 600 ]]; then
+        bashio::log.error "Timed out waiting for TinyASR Wyoming server on port 10300."
+        exit 1
+    fi
+    sleep 0.5
+done
+
+config="$(
+    bashio::var.json \
+        uri "tcp://$(hostname):10300"
+)"
+
+if bashio::discovery "wyoming" "${config}" > /dev/null; then
+    bashio::log.info "Successfully sent Wyoming discovery information to Home Assistant."
+else
+    bashio::log.error "Discovery message to Home Assistant failed!"
+fi

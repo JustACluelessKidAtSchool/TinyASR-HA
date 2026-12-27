@@ -1,0 +1,63 @@
+configuration:
+  model:
+    name: Model pack
+    description: >-
+      TinyASR quantized INT4 model pack to pre-load and use. Set to "auto" to
+      select the right pack based on the configured or requested language.
+      Choose "custom" to load a local .tzf/.tzf.gz file or HTTP(S) URL from
+      the "Custom model" option.
+  custom_model:
+    name: Custom model
+    description: >-
+      Local path (for example /config/models/custom.tzf or .tzf.gz) or
+      HTTP(S) URL to a TinyASR recognizer model. Only used when Model pack is
+      set to "custom".
+  language:
+    name: Language
+    description: >-
+      Default language to transcribe when a client does not specify one.
+      Set to "auto" to identify the spoken language automatically using
+      tinylid.
+  beam_size:
+    name: Beam size
+    description: >-
+      Beam width for full-context decoding (1 = greedy/fastest, 4 = default
+      balanced quality, up to 8).
+  threads:
+    name: CPU threads
+    description: >-
+      Number of worker threads for inference (0 = auto, up to 4 on ARM devices
+      like the Raspberry Pi 5).
+  streaming:
+    name: Transcript streaming
+    description: >-
+      Advertise and emit Wyoming transcript-start / transcript-chunk /
+      transcript-stop events during live speech recognition when a concrete
+      language is known.
+  paragraph_formatting:
+    name: Paragraph formatting
+    description: >-
+      Download and enable the optional tinypar model (~700 KB) to insert
+      paragraph breaks on longer transcripts (>300 characters).
+  context_phrases:
+    name: Context phrases
+    description: >-
+      Optional comma-separated hotwords or entity names (e.g. room names,
+      device names, or people) to bias full-context beam search toward.
+  local_files_only:
+    name: Local files only
+    description: >-
+      Do not download models from Hugging Face. Only use models already cached
+      in /data/models or provided via /config/models.
+  zeroconf:
+    name: Zeroconf / mDNS discovery
+    description: >-
+      Broadcast _wyoming._tcp.local. on the LAN so external Wyoming clients can
+      discover TinyASR automatically. Supervisor discovery works regardless of
+      this setting.
+  debug_logging:
+    name: Debug logging
+    description: >-
+      Enable verbose DEBUG log messages in the app logs.
+network:
+  10300/tcp: TinyASR Wyoming Protocol
